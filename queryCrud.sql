@@ -1,0 +1,83 @@
+/*
+	Retro rides have acquired two new cars this week:
+		1. A Ford Escort RS2000 from 1978 in blue
+				the car is from 1978, a 4/5 condition
+				the car has not been sold and is listed at $39,000
+		2. A 1977 Aston Martin V8 Vantage in dark green
+				The car is in perfect condition
+				and is listed for sale at $145,000
+*/
+
+-- INSERT INTO cars (
+-- 	brand, model, year, price, color, condition, sold
+-- ) VALUES (
+-- 	'Ford', 'Escort RS2000', 1978, 39000, 'blue', 4, FALSE
+-- ), (
+-- 	'Aston Martin', 'V8 Vantage', 1977, 145000, 'dark green', 5, FALSE
+-- );
+
+/*
+	Insert these two cars to the cars table:
+		1. Brand: Chevrolet, model: Bel Air, year: 1955,
+			retail_price: 50000, color: purple, condition 5, sold: false
+		2. Brand: Porsche, model: 944 Turbo, year: 1986,
+			retail_price: 48000, color: white, condition: 4, sold: false
+*/
+
+-- INSERT INTO cars (
+-- 	brand, model, year, price, color, condition, sold
+-- ) VALUES (
+-- 	'Chevrolet', 'Bel Air', 1955, 50000, 'purple', 5, FALSE
+-- ), (
+-- 	'Porsche', '944 Turbo', 1986, 48000, 'white', 4, FALSE
+-- );
+
+/*
+	Set the sold column to true for the Ford Escort RS2000
+*/
+
+-- UPDATE cars SET
+-- 	sold = TRUE
+-- WHERE brand = 'Ford'
+-- 	AND model = 'Escort RS2000';
+
+/*
+	Update the record for the Aston Martin DB4 with ID 14
+		set the condition to 5
+		and the price to 465000
+*/
+
+-- UPDATE cars SET
+-- 	condition = 5,
+-- 	price = 465000
+-- WHERE 
+-- 	id = 14;
+
+/*
+	Set the condition to 1
+		and the price to $10,000
+	where the car's brand is Porsche
+		and sold is false
+*/
+
+-- UPDATE cars SET
+-- 	condition = 1,
+-- 	price = 10000
+-- WHERE
+-- 	brand = 'Porsche'
+-- 	AND sold IS FALSE;
+
+/*
+	Delete from the cars table, any record where
+		condition is 0
+*/
+
+-- DELETE FROM cars
+-- 	WHERE condition = 0;
+
+/*
+	Delete any record from the cars table where sold is TRUE
+*/
+
+DELETE FROM cars
+	WHERE sold IS TRUE;
